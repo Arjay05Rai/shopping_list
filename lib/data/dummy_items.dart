@@ -18,4 +18,10 @@ import 'package:shopping_list/data/categories.dart';
       name: 'Beef Steak',
       quantity: 1,
       category: categories[Categories.meat]!),
+
+      GroceryItem(
+      id: 'd',
+      name: 'Carrots',
+      quantity: 5,
+      category: categories[Categories.vegetables]!),
 ];
