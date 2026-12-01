@@ -1,11 +1,12 @@
-import "package:flutter/material.dart";
-import 'package:shopping_list/models/grocery_item.dart';
+//grocery_list
+import 'package:flutter/material.dart';
+import 'package:shopping_list/data/dummy_items.dart';
 
 class GroceryList extends StatefulWidget {
   const GroceryList({super.key});
-
   @override
-  State<GroceryList> createState() {
+  State<StatefulWidget> createState() {
+    // TODO: implement createState
     return _GroceryListState();
   }
 }
@@ -13,24 +14,23 @@ class GroceryList extends StatefulWidget {
 class _GroceryListState extends State<GroceryList> {
   @override
   Widget build(BuildContext context) {
+    // TODO: implement build
     return Scaffold(
-      appBar: AppBar(title: const Text("You're grocery list")),
+      appBar: AppBar(title: const Text("Your Grocery List")),
       body: ListView.builder(
         itemCount: groceryItems.length,
-        itemBuilder: (ctx, index) {
-          final item = groceryItems[index];
-          return ListTile(
-            title: Text(item.name),
+        itemBuilder: (ctx, index)=>(
+          ListTile(
             leading: Container(
-              width: 24,
+              width:24,
               height: 24,
-              color: item.category.color,
+              color: groceryItems[index].category.color,
             ),
-            title
-            trailing: Text(item.quantity.toString()),;
-        },
-      )
-    ,)
+            title:Text(groceryItems[index].name),
+            trailing: Text(groceryItems[index].quantity.toString()),
+          )
+        ),
+        ),
+    );
   }
 }
-
