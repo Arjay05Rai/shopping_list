@@ -51,9 +51,6 @@ class _NewItemState extends State<NewItem> {
         setState(() {
           _isSending = false;
         });
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Failed to save item. Try again.')),
-        );
         return;
       }
 

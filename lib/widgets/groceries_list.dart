@@ -32,9 +32,6 @@ class _GroceryListState extends State<GroceryList> {
       'shopping-list.json',
     );
     final response = await http.get(url);
-    if (!context.mounted) {
-      return;
-    }
     if (response.statusCode >= 400) {
       setState(() {
         _isLoading = false;
@@ -70,7 +67,7 @@ class _GroceryListState extends State<GroceryList> {
     final newItem = await Navigator.of(
       context,
     ).push<GroceryItem>(MaterialPageRoute(builder: (ctx) => const NewItem()));
-    if (!context.mounted || newItem == null) {
+    if (newItem == null) {
       return;
     } else {
       setState(() {
@@ -90,20 +87,10 @@ class _GroceryListState extends State<GroceryList> {
       'shopping-list/${item.id}.json',
     );
     final response = await http.delete(url);
-    if (!context.mounted) {
-      return;
-    }
     if (response.statusCode >= 400) {
       setState(() {
-        if (index > _groceryItems.length) {
-          _groceryItems.add(item);
-        } else {
-          _groceryItems.insert(index, item);
-        }
+        _groceryItems.insert(index, item);
       });
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Failed to delete item. Try again.')),
-      );
     }
   }
 
@@ -115,24 +102,21 @@ class _GroceryListState extends State<GroceryList> {
     if (_groceryItems.isNotEmpty) {
       content = ListView.builder(
         itemCount: _groceryItems.length,
-        itemBuilder: (ctx, index) {
-          final item = _groceryItems[index];
-          return Dismissible(
-            onDismissed: (direction) {
-              _removeItem(item);
-            },
-            key: ValueKey(item.id),
-            child: ListTile(
-              leading: Container(
-                width: 24,
-                height: 24,
-                color: item.category.color,
-              ),
-              title: Text(item.name),
-              trailing: Text(item.quantity.toString()),
+        itemBuilder: (ctx, index) => Dismissible(
+          onDismissed: (direction) {
+            _removeItem(_groceryItems[index]);
+          },
+          key: ValueKey(_groceryItems[index].id),
+          child: (ListTile(
+            leading: Container(
+              width: 24,
+              height: 24,
+              color: _groceryItems[index].category.color,
             ),
-          );
-        },
+            title: Text(_groceryItems[index].name),
+            trailing: Text(_groceryItems[index].quantity.toString()),
+          )),
+        ),
       );
     }
     if (_isLoading) {
